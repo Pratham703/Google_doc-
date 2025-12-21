@@ -29,7 +29,12 @@
     "tailwindcss": "^4.1.18"
   },
   "dependencies": {
+    "@langchain/core": "^1.1.7",
+    "@langchain/openai": "^1.2.0",
+    "dotenv": "^17.2.3",
+    "langchain": "^1.2.2",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "zod": "^4.2.1"
   }
 }
