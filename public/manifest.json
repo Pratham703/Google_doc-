@@ -3,9 +3,12 @@
   "name": "My AI Extension",
   "version": "1.0.0",
   "action": {
-    "default_popup": "popup.html"
+    "default_title": "AI Assistant"
   },
-  "permissions": ["storage", "activeTab", "scripting"],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
   "background": {
     "service_worker": "background.js"
   },

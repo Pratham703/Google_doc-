@@ -9,7 +9,7 @@ export default [
   // 🔹 Base JS rules
   js.configs.recommended,
 
-  // 🔹 React Popup (Browser + JSX)
+  // 🔹 React Popup (Browser + JSX + TS)
   {
     files: ["src/popup/**/*.{ts,tsx}"],
     languageOptions: {
@@ -20,9 +20,20 @@ export default [
         ecmaFeatures: { jsx: true },
       },
       globals: {
+        // Browser globals
         window: "readonly",
         document: "readonly",
         console: "readonly",
+        localStorage: "readonly",
+        alert: "readonly",
+        chrome: "readonly",
+
+        // React + DOM globals (IMPORTANT)
+        React: "readonly",
+        HTMLElement: "readonly",
+        HTMLDivElement: "readonly",
+        HTMLButtonElement: "readonly",
+        HTMLInputElement: "readonly",
       },
     },
     plugins: {
@@ -39,22 +50,33 @@ export default [
     },
   },
 
-  // 🔹 Content Scripts (Browser, no JSX)
+  // 🔹 Content Scripts (Browser, TS)
   {
     files: ["src/content/**/*.ts"],
     languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+      },
       globals: {
         window: "readonly",
         document: "readonly",
         console: "readonly",
+        chrome: "readonly",
       },
     },
   },
 
-  // 🔹 Background Service Worker
+  // 🔹 Background Service Worker (Chrome Extension)
   {
     files: ["src/background/**/*.ts"],
     languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+      },
       globals: {
         console: "readonly",
         chrome: "readonly",
@@ -66,6 +88,11 @@ export default [
   {
     files: ["vite.config.ts"],
     languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+      },
       globals: {
         process: "readonly",
         __dirname: "readonly",
@@ -73,6 +100,6 @@ export default [
     },
   },
 
-  // 🔹 Disable formatting rules (Prettier handles it)
+  // 🔹 Disable formatting rules (Prettier handles formatting)
   prettier,
 ];
