@@ -1,78 +1,48 @@
-import * as React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FiSettings, FiMoon } from "react-icons/fi";
-import { app } from "../agent";
-
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
-import { Card, CardContent } from "../components/ui/card";
+import { Card } from "../components/ui/card";
 
 export default function Home() {
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-  };
+  const [response, setResponse] = useState("");
 
   const handleSend = async () => {
     if (!input.trim()) return;
-
-    setMessages((prev) => [...prev, `You: ${input}`]);
-    setLoading(true);
-
-    try {
-      const result = await app.invoke({ input, messages: [] });
-      const reply =
-        result?.messages?.at(-1)?.content ?? "No response from agent";
-      setMessages((prev) => [...prev, `Agent: ${reply}`]);
-    } finally {
-      setInput("");
-      setLoading(false);
-    }
+    setResponse("Thinking… (placeholder)");
   };
 
   return (
-    <div className="h-screen w-[380px] mx-auto flex flex-col">
-      <div className="flex items-center justify-between px-4 py-3 border-b">
-        <h1 className="text-sm font-semibold">AI Assistant</h1>
-        <div className="flex gap-3">
-          <button onClick={toggleTheme}>
-            <FiMoon />
-          </button>
-          <Link to="/settings">
-            <FiSettings />
-          </Link>
-        </div>
-      </div>
+    <div className="flex h-full flex-col overflow-hidden">
+      {/* Header */}
+      <header className="shrink-0 border-b px-4 py-3 flex items-center justify-between">
+        <h1 className="text-base font-semibold">AI Assistant</h1>
+        <Link to="/settings" className="text-sm underline">
+          Settings
+        </Link>
+      </header>
 
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-3">
-        {messages.map((msg, i) => (
-          <Card key={i}>
-            <CardContent>{msg}</CardContent>
+      {/* Scrollable content */}
+      <main className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+        {response && (
+          <Card>
+            <p className="text-sm text-muted-foreground">{response}</p>
           </Card>
-        ))}
-      </div>
+        )}
+      </main>
 
-      <div className="border-t px-3 py-3">
+      {/* Input area (Copilot-like) */}
+      <footer className="shrink-0 border-t px-4 py-3">
         <div className="flex gap-2">
           <Input
+            placeholder="Ask something…"
             value={input}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setInput(e.target.value)
-            }
-            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) =>
-              e.key === "Enter" && handleSend()
-            }
-            disabled={loading}
+            onChange={(e) => setInput(e.target.value)}
           />
-          <Button onClick={handleSend} disabled={loading}>
-            Send
-          </Button>
+          <Button onClick={handleSend}>Send</Button>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import Settings from "./pages/Settings";
 
 export default function App() {
   return (
-    <div className="w-[380px] h-[520px] bg-background">
+    <div className="flex h-full min-h-screen w-full bg-background text-foreground">
       <Routes>
         {/* IMPORTANT: handle popup.html */}
         <Route path="/popup.html" element={<Navigate to="/home" replace />} />
