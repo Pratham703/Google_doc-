@@ -1,57 +1,33 @@
-import * as React from "react";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
-import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
 
 export default function Settings() {
-  const [apiKey, setApiKey] = useState("");
-  const [baseUrl, setBaseUrl] = useState("");
-
-  useEffect(() => {
-    setApiKey(localStorage.getItem("apiKey") || "");
-    setBaseUrl(localStorage.getItem("baseUrl") || "");
-  }, []);
-
   return (
-    <div className="h-screen w-[380px] mx-auto flex flex-col">
-      <div className="px-4 py-3 border-b">
-        <Link to="/home">← Back</Link>
-        <h1 className="text-lg font-semibold mt-2">Settings</h1>
-      </div>
+    <div className="flex h-full flex-col">
+      <header className="border-b border-border px-4 py-3">
+        <Link to="/home" className="text-xs text-muted hover:text-text">
+          ← Back
+        </Link>
+        <h2 className="mt-2 text-sm font-semibold">Settings</h2>
+      </header>
 
-      <div className="flex-1 px-4 py-4 space-y-4">
+      <main className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         <Card>
-          <CardContent>
-            <label className="block mb-1 text-sm font-medium">API Key</label>
-            <Input
-              type="password"
-              value={apiKey}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                setApiKey(e.target.value)
-              }
-            />
-          </CardContent>
+          <label className="text-xs text-muted">API Key</label>
+          <Input type="password" placeholder="sk-..." />
         </Card>
 
         <Card>
-          <CardContent>
-            <label className="block mb-1 text-sm font-medium">Base URL</label>
-            <Input
-              value={baseUrl}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                setBaseUrl(e.target.value)
-              }
-            />
-          </CardContent>
+          <label className="text-xs text-muted">Base URL</label>
+          <Input placeholder="https://api.openai.com/v1" />
         </Card>
-      </div>
+      </main>
 
-      <div className="px-4 py-3 border-t">
+      <footer className="border-t border-border px-4 py-3">
         <Button className="w-full">Save</Button>
-      </div>
+      </footer>
     </div>
   );
 }

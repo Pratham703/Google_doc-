@@ -2,52 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* -------------------------------
-   Theme Variables
--------------------------------- */
-
+/* Light */
 :root {
-  --bg: #f8fafc;        /* soft slate background */
-  --panel: #ffffff;    /* main panel surface */
-  --border: #e5e7eb;   /* subtle borders */
-  --text: #111827;     /* near-black text */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --border: 220 13% 91%;
+  --muted: 220 14% 96%;
+  --accent: 222 89% 55%;
 }
 
+/* Dark */
 .dark {
-  --bg: #0f172a;       /* deep slate */
-  --panel: #020617;   /* dark panel */
-  --border: #1e293b;  /* muted border */
-  --text: #e5e7eb;    /* soft light text */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --border: 217 33% 17%;
+  --muted: 217 33% 17%;
+  --accent: 217 91% 60%;
 }
-
-/* -------------------------------
-   Global Base Styles
--------------------------------- */
 
 html,
-body {
+body,
+#root {
   height: 100%;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, "Noto Sans", sans-serif;
-}
-
-/* -------------------------------
-   Utility helpers (optional)
--------------------------------- */
-
-.panel {
-  background-color: var(--panel);
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-.soft-card {
-  background-color: var(--panel);
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
