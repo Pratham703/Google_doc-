@@ -1,48 +1,55 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "../components/ui/button";
+import { Settings } from "lucide-react";
+
+import ThemeToggle from "../components/ThemeToggle";
+import IconButton from "../components/IconButton";
 import { Input } from "../components/ui/input";
-import { Card } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Separator } from "../components/ui/separator";
+
+import ChatView from "../views/ChatView";
+import SettingsView from "../views/SettingsView";
 
 export default function Home() {
-  const [input, setInput] = useState("");
-  const [response, setResponse] = useState("");
-
-  const handleSend = async () => {
-    if (!input.trim()) return;
-    setResponse("Thinking… (placeholder)");
-  };
+  const [view, setView] = useState<"chat" | "settings">("chat");
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      {/* Header */}
-      <header className="shrink-0 border-b px-4 py-3 flex items-center justify-between">
-        <h1 className="text-base font-semibold">AI Assistant</h1>
-        <Link to="/settings" className="text-sm underline">
-          Settings
-        </Link>
+    <div className="flex h-full flex-col bg-background">
+      {/* HEADER */}
+      <header className="flex items-center justify-between px-4 py-3">
+        <h1 className="text-sm font-semibold">AI Assistant</h1>
+
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <IconButton onClick={() => setView("settings")} title="Settings">
+            <Settings size={14} />
+          </IconButton>
+        </div>
       </header>
 
-      {/* Scrollable content */}
-      <main className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-        {response && (
-          <Card>
-            <p className="text-sm text-muted-foreground">{response}</p>
-          </Card>
+      <Separator />
+
+      {/* CONTENT */}
+      <main className="flex-1 min-h-0">
+        {view === "chat" ? (
+          <ChatView />
+        ) : (
+          <SettingsView onBack={() => setView("chat")} />
         )}
       </main>
 
-      {/* Input area (Copilot-like) */}
-      <footer className="shrink-0 border-t px-4 py-3">
-        <div className="flex gap-2">
-          <Input
-            placeholder="Ask something…"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-          <Button onClick={handleSend}>Send</Button>
-        </div>
-      </footer>
+      {/* INPUT BAR */}
+      {view === "chat" && (
+        <>
+          <Separator />
+          <footer className="px-4 py-3">
+            <div className="flex items-center gap-2">
+              <Input placeholder="Ask something..." />
+              <Button>Send</Button>
+            </div>
+          </footer>
+        </>
+      )}
     </div>
   );
 }
